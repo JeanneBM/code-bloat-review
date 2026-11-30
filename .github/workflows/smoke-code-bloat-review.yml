@@ -1,7 +1,13 @@
+# Purpose: smoke-test the published code-bloat-review action (@v1) as consumers use it.
+# Runs after each release, on demand and weekly to catch runner-image changes.
+# A disposable sample checks inputs, outputs, report generation and exclusion
+# quoting. ci.yml separately tests the current repository code with `uses: ./`.
+# The pre-publication example consumer is intentionally retained as a separate,
+# pinned-revision integration fixture in aks-readiness-diagnostic-agent:
+# https://github.com/JeanneBM/aks-readiness-diagnostic-agent/blob/main/.github/workflows/smoke-code-bloat-review.yml
+
 name: Smoke test code-bloat-review
 
-# Runs the published action exactly as users get it (@v1): after each release, on demand,
-# and weekly to catch runner image changes. CI tests the code in this repo with `uses: ./`.
 on:
   release:
     types: [published]
